@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Demo of a page of your own inside a layout: { page: "wheel.html" }, after phonecontroller_serve_file("wheel.html", "demo_wheel.html") -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #12141c; color: #f4f6fb; font: 700 20px system-ui, sans-serif; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; }
+  #wheel { width: min(70vw, 62vh); aspect-ratio: 1; border-radius: 50%; border: 5vmin solid #3d8bff; box-sizing: border-box; position: relative; }
+  #wheel::before { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 8%; background: #3d8bff; }
+  #wheel::after { content: ""; position: absolute; left: 46%; width: 8%; top: 50%; bottom: 0; background: #3d8bff; }
+</style>
+<div id="text">Turn the wheel</div>
+<div id="wheel"></div>
+<script src="/phonecontroller.js"></script>
+<script>
+  const wheel = document.getElementById("wheel");
+  let angle = 0, from = null, sent = 0;
+  const at = (e) => { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  onpointerdown = (e) => { from = at(e) - angle; };
+  onpointermove = (e) => {
+    if (from === null) return;
+    angle = ((at(e) - from + 540) % 360) - 180;
+    angle = Math.max(-120, Math.min(120, angle));
+    show();
+  };
+  onpointerup = onpointercancel = () => { from = null; angle = 0; show(); };
+  function show() {
+    wheel.style.transform = "rotate(" + angle + "deg)";
+    if (angle !== 0 && performance.now() - sent < 30) return;
+    sent = performance.now();
+    PhoneController.send("wheel", Math.round(angle));
+  }
+  PhoneController.on("message", (name, data) => { if (name === "say") document.getElementById("text").textContent = data; });
+</script>
+</html>

@@ -1,0 +1,99 @@
+:root { --bg: #12141c; --text: #f4f6fb; --accent: #3d8bff; --mine: #3d8bff; --panel: rgba(255,255,255,.09); --line: rgba(255,255,255,.18); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg); color: var(--text);
+  font: 600 17px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; border-radius: 14px; background: var(--panel); padding: 14px 18px; }
+.big { background: var(--accent); color: #fff; font-weight: 750; font-size: 19px; }
+
+/* ---- the controller ---- */
+#stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* A landscape layout on an upright phone is turned a quarter, so that it fits even when the phone's rotation is locked */
+#stage.turned { transform-origin: 0 0; transform: translateX(var(--w)) rotate(90deg); width: var(--h); height: var(--w);
+  padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top); }
+#bar { flex: none; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 12px; font-size: 15px; white-space: nowrap; overflow: hidden; }
+#dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--mine); }
+#who { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+#title { flex: 1; opacity: .7; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+#menu { flex: none; background: none; padding: 4px 16px; font-size: 22px; line-height: 1; }
+#surface { position: relative; flex: 1; touch-action: none; overflow: hidden; }
+#surface iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.c { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.c > span { pointer-events: none; padding: 2px 6px; overflow-wrap: anywhere; max-height: 100%; }
+.button { background: var(--c, var(--panel)); color: var(--t, var(--text)); border: 2px solid var(--line); border-radius: 18px;
+  font-size: var(--s, 24px); font-weight: 800; box-shadow: 0 5px 0 rgba(0,0,0,.35); transition: filter .05s; }
+.button.round { border-radius: 50%; }
+.button.down { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.35); filter: brightness(1.35); }
+.button img, .image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.c.off { opacity: .3; filter: grayscale(.7); }
+.label { font-size: var(--s, 22px); color: var(--t, var(--text)); background: var(--c, none); border-radius: 12px; white-space: pre-line; }
+.label.left { justify-content: flex-start; text-align: left; }
+.label.right { justify-content: flex-end; text-align: right; }
+
+.stick, .dpad, .touchpad { overflow: visible; }
+.stick::before, .touchpad::before { content: ""; position: absolute; inset: 0; border-radius: 24px; background: rgba(255,255,255,.04); border: 2px dashed var(--line); }
+.stick i { position: absolute; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); }
+.stick .ring { border: 3px solid var(--line); background: rgba(255,255,255,.05); }
+.stick .knob { background: var(--c, var(--mine)); box-shadow: 0 4px 12px rgba(0,0,0,.45); }
+.touchpad .spot { position: absolute; width: 54px; height: 54px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c, var(--mine)); opacity: .7; pointer-events: none; }
+.dpad svg { width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.dpad path { fill: var(--c, rgba(255,255,255,.14)); stroke: var(--line); stroke-width: 1; }
+.dpad path.on { fill: var(--mine); }
+
+.text { background: rgba(255,255,255,.07); border: 2px solid var(--line); border-radius: 16px; flex-direction: column; gap: 4px; font-size: 20px; padding: 8px; }
+.text small { opacity: .7; font-size: 15px; pointer-events: none; }
+.text b { pointer-events: none; overflow-wrap: anywhere; }
+.draw { flex-direction: column; overflow: visible; }
+.draw .paper { flex: 1; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.draw canvas { border-radius: 10px; touch-action: none; }
+.draw .tools { flex: none; width: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding-top: 8px; }
+.draw .ink { width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 3px solid var(--line); }
+.draw .ink.on { border-color: #fff; box-shadow: 0 0 0 3px var(--accent); }
+.draw .tools button:not(.ink) { padding: 9px 14px; font-size: 16px; }
+
+.hand { flex-direction: column; overflow: visible; }
+.hand .cards { flex: 1; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; padding-top: 18px; }
+.hand .card { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px;
+  border-radius: 14px; overflow: hidden; background: var(--c, #fff); color: var(--t, #1b1e28); border: 3px solid rgba(0,0,0,.25);
+  box-shadow: -3px 4px 12px rgba(0,0,0,.4); transition: transform .12s; }
+.hand .card.on { transform: translateY(-18px); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent), 0 10px 18px rgba(0,0,0,.5); z-index: 5; }
+.hand .card.off { opacity: .4; }
+.hand .card b { font-size: 1.5em; pointer-events: none; overflow-wrap: anywhere; text-align: center; line-height: 1.1; }
+.hand .card small { font-size: .75em; pointer-events: none; text-align: center; }
+.hand .card img { max-width: 100%; min-height: 0; flex: 1; object-fit: contain; pointer-events: none; }
+.hand .play { flex: none; margin-top: 8px; min-width: 60%; }
+.hand .play:disabled { opacity: .35; }
+#tilt-start { position: absolute; left: 10%; top: 40%; width: 80%; height: 20%; z-index: 9; }
+
+/* ---- screens ---- */
+.screen { position: absolute; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 16px; padding: 24px; text-align: center; overflow: auto; }
+.screen.over { background: rgba(10,12,18,.82); }
+.screen h1 { margin: 0; font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
+.screen p { margin: 0; opacity: .85; max-width: 26em; }
+.screen label { width: min(100%, 340px); text-align: left; font-size: 15px; }
+.screen input { display: block; width: 100%; margin-top: 6px; padding: 14px; font-size: 24px; text-align: center; border-radius: 14px;
+  border: 2px solid var(--line); background: rgba(255,255,255,.08); -webkit-user-select: text; user-select: text; }
+.screen input:focus, #writer-text:focus { outline: none; border-color: var(--accent); }
+#code { letter-spacing: .25em; text-transform: uppercase; }
+.screen .big { width: min(100%, 340px); }
+#join-error { color: #ffb4a8; min-height: 1.3em; }
+#spinner { width: 44px; height: 44px; border-radius: 50%; border: 5px solid var(--line); border-top-color: var(--accent); animation: turn 1s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.sheet { position: absolute; left: 0; right: 0; top: 0; z-index: 20; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; background: #1d212e;
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,.6); border-radius: 0 0 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+.sheet p { margin: 0; }
+#writer-text { width: 100%; padding: 12px; font-size: 20px; border-radius: 12px; border: 2px solid var(--line); background: rgba(255,255,255,.08); resize: none;
+  -webkit-user-select: text; user-select: text; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+#toast { position: absolute; z-index: 30; left: 50%; bottom: 12%; transform: translateX(-50%); max-width: 88%; padding: 12px 20px; border-radius: 16px;
+  background: #fff; color: #14161e; font-size: 19px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.5); pointer-events: none; }
+@media (max-height: 420px) {
+  .screen { gap: 10px; padding: 12px; } .screen h1 { font-size: 22px; } .screen input { padding: 8px; font-size: 20px; } .screen .big { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .button, .hand .card { transition: none; } }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Controller</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#12141c">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/controller.css">
+</head>
+<body>
+<div id="stage" hidden>
+  <header id="bar"><span id="dot"></span><span id="who"></span><span id="title"></span><button id="menu" type="button" aria-label="Menu">&#8942;</button></header>
+  <main id="surface"></main>
+  <div id="toast" role="status" hidden></div>
+</div>
+
+<form id="join" class="screen" hidden autocomplete="off">
+  <h1 id="game"></h1>
+  <label id="code-row"><span data-s="code"></span><input id="code" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+  <label id="name-row"><span data-s="name"></span><input id="name" maxlength="16" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+  <p id="join-error" role="alert"></p>
+  <button class="big" type="submit" data-s="join"></button>
+</form>
+
+<div id="notice" class="screen" hidden>
+  <div id="spinner"></div><h1 id="notice-title"></h1><p id="notice-text"></p>
+  <button id="notice-button" class="big" type="button" hidden></button>
+</div>
+
+<form id="writer" class="sheet" hidden autocomplete="off">
+  <p id="writer-prompt"></p><textarea id="writer-text" rows="1" enterkeyhint="send"></textarea>
+  <div class="row"><button type="button" id="writer-cancel" data-s="cancel"></button><button type="submit" class="big" id="writer-send" data-s="send"></button></div>
+</form>
+
+<div id="options" class="sheet" hidden>
+  <button type="button" id="opt-full" data-s="fullscreen"></button><button type="button" id="opt-name" data-s="rename"></button>
+  <button type="button" id="opt-leave" data-s="leave"></button><button type="button" id="opt-close" class="big" data-s="close"></button>
+</div>
+
+<noscript>This controller needs JavaScript.</noscript>
+<script src="/phonecontroller.js"></script>
+<script src="/controller.js"></script>
+</body>
+</html>

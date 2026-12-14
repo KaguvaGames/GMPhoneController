@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMPhoneController_server",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMPhoneController_server",
+  "parent":{
+    "name":"GMPhoneController",
+    "path":"folders/GMPhoneController.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

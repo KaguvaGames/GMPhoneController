@@ -1,0 +1,77 @@
+[gml_api]
+module GMPhoneController;
+// GMPhoneController: phones become game controllers, through a web page the game serves by itself.
+//
+// Almost everything is GML (scripts/GMPhoneController) on top of the GMuWebSockets extension. This native part only has
+// what GML cannot do: find the address phones must open, check that a port is really free, and get secure random numbers.
+// Off-platform (HTML5) every call returns undefined.
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------------------------------------------------
+
+// What functions return: Ok (0), or a negative error. phonecontroller_last_error() has the reason as text
+[global, bind = typed_gml]
+enum PhoneControllerError : int32
+{
+    Ok = 0,
+    NotRunning = -1,         // phonecontroller_start has not been called, or it failed
+    AlreadyRunning = -2,
+    InvalidArgument = -3,
+    InvalidPlayer = -4,      // no player in that slot
+    InvalidLayout = -5,      // the layout has a mistake (last_error says where)
+    InvalidControl = -6,     // the player's layout has no control with that id
+    ListenFailed = -7,       // no free port, or the network would not start
+    FilesMissing = -8,       // the included files in datafiles/phonecontroller are not in the build
+    NotConnected = -9,       // the player's phone is disconnected right now
+    Unsupported = -10        // this platform cannot host (HTML5), or the phone cannot do it (vibration on iPhone)
+}
+
+// What kind of network adapter it is
+[global, bind = typed_gml]
+enum PhoneControllerAdapterKind : int32
+{
+    Unknown = 0,
+    Ethernet = 1,
+    WiFi = 2,
+    Cellular = 3,
+    Virtual = 4              // virtual machines, VPNs, containers: phones usually cannot reach these
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Structs
+// ---------------------------------------------------------------------------------------------------------------------
+
+// One IPv4 address of this machine
+[global]
+class `[[PhoneControllerAdapter]]` prototype Object
+{
+    // "192.168.1.20"
+    [field] property address : string { get; set; }
+    // The adapter's name in the system ("Wi-Fi", "en0", "eth0")
+    [field] property name : string { get; set; }
+    // A PhoneControllerAdapterKind
+    [field] property kind : int32 { get; set; }
+    // true: the system sends internet traffic through this one
+    [field] property is_default : bool { get; set; }
+    // How likely phones can reach it, 0 to 100
+    [field] property score : int32 { get; set; }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Functions
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Every IPv4 address of this machine that phones might reach, the most likely one first (empty: no network).
+// Loopback is left out. Sends nothing to the network
+[global, bind = typed_gml, type_hint = `PhoneControllerAdapter[]`]
+function phonecontroller_get_adapters() : gmval;
+
+// true when nothing on this machine listens on the TCP port. (Listening is not a good enough test: on macOS and Linux
+// two programs can share a port, and the phones would land on either of them.) Opens nothing, so no firewall question
+[global, bind = typed_gml]
+function phonecontroller_port_is_free(port : int32) : bool;
+
+// Secure random bytes from the system, as lower-case hexadecimal text (1 to 64 bytes). "" if it fails
+[global, bind = typed_gml]
+function phonecontroller_random_hex(bytes : int32) : string;

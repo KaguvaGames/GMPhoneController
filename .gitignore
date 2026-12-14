@@ -1,0 +1,7 @@
+**/out/
+**/output/
+_dl/
+*.user
+.vs/
+.DS_Store
+*.resource_order
