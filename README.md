@@ -83,6 +83,11 @@ Only the native part needs building, and its libraries are in the repo. It has n
 | `python tools/make_demo_project.py` | the demo's `.yyp` and `.yy` files, and a fresh copy of GMQRCode |
 | `python tools/make_api_docs.py` | `docs/API.md` |
 
+## Support
+
+GMPhoneController is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licences
 
 GMPhoneController: free to use, also in games you sell. Your game's credits must say "Uses GMPhoneController by Kaguva Games". See [LICENSE](LICENSE).
