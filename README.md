@@ -26,6 +26,19 @@ phonecontroller_draw_qr(20, 20, 240);                                           
 | [docs/API.md](docs/API.md) | Every function |
 | [docs/TESTING.md](docs/TESTING.md) | What was tested, what wasn't, and what to try on real phones |
 
+## When to use it
+
+**A good choice for:**
+
+- Party games on a computer or TV for up to 64 phones, with nothing for players to install and no server.
+- Games where each player needs a private screen: cards in the hand, drawing or typing.
+
+**Better with something else:**
+
+- Quick action for a few players at one computer: normal gamepads with GameMaker's gamepad functions need no Wi-Fi.
+- Web games: a browser can't host the phones, so use an online server instead.
+- Tilt controls: phones block the motion sensor on its plain web page. For tilt in a phone game, use GMSensors.
+
 ## Know this first
 
 A phone opens the game over plain HTTP, and browsers keep some features for HTTPS pages. So, in a normal home setup:
