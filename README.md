@@ -98,12 +98,12 @@ Only the native part needs building, and its libraries are in the repo. It has n
 
 ## Support
 
-GMPhoneController is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMPhoneController is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licences
 
-GMPhoneController: free to use, also in games you sell. Your game's credits must say "Uses GMPhoneController by Kaguva Games". See [LICENSE](LICENSE).
+GMPhoneController: free to use, also in games you sell. Your game's credits must say "Uses GMPhoneController by Kaguva". See [LICENSE](LICENSE).
 The demo and the libraries it uses bring their own:
 
 | | |
