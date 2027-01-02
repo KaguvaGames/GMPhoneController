@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_phone_glow",
+  "name":"shd_phone_glow",
+  "parent":{"name":"Scripts","path":"folders/Demo/Scripts.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

@@ -643,6 +643,19 @@ function PhoneAutotest() constructor
         check("text and cards were reported", array_contains(obj_phone_tester.log, "Ana wrote: Soup") && array_contains(obj_phone_tester.log, "Ana played: sun, wind"), obj_phone_tester.log);
         equal("the wheel of the own page", obj_phone_tester.wheel[a.player], 45);
     });
+    static _pages = ["Ice", "Aquarium", "Sixty-four"];
+    for (var _i = 0; _i < 3; _i++)
+        wait("the page " + _pages[_i] + " with its pretend phones", method({ n: _i }, function() { phone_show_open(n); }), method({ t: _me, n: _i }, function()
+        {
+            if (!instance_exists(obj_phone_show) || obj_phone_show.show.scene_nr != n || !obj_phone_show.show.all_ready() || obj_phone_show.show.clock < 1.5) return false;
+            if (!struct_exists(t.shots, "show" + string(n))) t.shot("show" + string(n));
+            return true;
+        }), 60000);
+    now("the shaders of those pages", function()
+    {
+        check("shd_phone_world compiled", shader_is_compiled(shd_phone_world));
+        check("shd_phone_glow compiled", shader_is_compiled(shd_phone_glow));
+    });
     many_pressed = 0;
 
     // =================================================================================================================

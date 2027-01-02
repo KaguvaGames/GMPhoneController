@@ -35,7 +35,8 @@ for name in QR:
         shutil.copy(src, os.path.join(OUT, "scripts", name))
 
 SCRIPTS = {"GMPhoneController_server": "GMPhoneController", "GMPhoneController_API": "GMPhoneController", "GMPhoneController_sim": "GMPhoneController",
-           "scr_phone_ui": "Demo/Scripts", "scr_phone_party": "Demo/Scripts", "scr_phone_autotest": "Demo/Scripts", **{n: "Demo/GMQRCode" for n in QR}}
+           "scr_phone_ui": "Demo/Scripts", "scr_phone_party": "Demo/Scripts", "scr_phone_autotest": "Demo/Scripts", "scr_phone_world": "Demo/Scripts",
+           "scr_phone_show": "Demo/Scripts", **{n: "Demo/GMQRCode" for n in QR}}
 for name, folder in SCRIPTS.items():
     assert os.path.exists(os.path.join(OUT, f"scripts/{name}/{name}.gml")), name
     write(f"scripts/{name}/{name}.yy", """{
@@ -52,6 +53,9 @@ for name, folder in SCRIPTS.items():
   "resourceVersion":"2.0",
 }""" % (name, name, folder.split("/")[-1], folder))
 
+# their .yy files are written by hand
+SHADERS = ["shd_phone_world", "shd_phone_glow"]
+
 # --- objects ---
 EVENTS = {"Create_0": (0, 0), "CleanUp_0": (12, 0), "Step_0": (3, 0), "Draw_64": (8, 64), "Draw_75": (8, 75), "Other_3": (7, 3), "Other_68": (7, 68)}
 TEMPLATE = read(os.path.join(args.uws, "objects/obj_uws_demo_app/obj_uws_demo_app.yy"))
@@ -64,7 +68,7 @@ for name in OBJECTS:
     write(f"objects/{name}/{name}.yy", t if name == "obj_phone_app" else t.replace('"persistent":true', '"persistent":false'))
 
 # --- rooms ---
-ROOMS = {"rm_phone_start": ["obj_phone_app"], "rm_phone_party": ["obj_phone_party"], "rm_phone_tester": ["obj_phone_tester"]}
+ROOMS = {"rm_phone_start": ["obj_phone_app"], "rm_phone_party": ["obj_phone_party"], "rm_phone_tester": ["obj_phone_tester"], "rm_phone_show": ["obj_phone_show"]}
 room_t = read(os.path.join(args.uws, "rooms/rm_uws_menu/rm_uws_menu.yy"))
 inst_line = re.search(r'^ +\{"\$GMRInstance".*$', room_t, flags=re.M).group(0)
 for name, objs in ROOMS.items():
@@ -84,7 +88,7 @@ t = t.replace(folder("ExtensionCore", "ExtensionCore"), folder("GMPhoneControlle
 t = t.replace(folder("Scripts", "Demo/Scripts"), folder("Scripts", "Demo/Scripts") + folder("GMQRCode", "Demo/GMQRCode"))
 t = "".join(l for l in t.splitlines(True) if not re.search(r'"name":"(obj_uws|rm_uws|scr_uws)', l))
 res = lambda n, kind: '    {"id":{"name":"%s","path":"%s/%s/%s.yy",},},\n' % (n, kind, n, n)
-t = t.replace('  "resources":[\n', '  "resources":[\n' + "".join([res(n, "scripts") for n in SCRIPTS] + [res(n, "objects") for n in OBJECTS] + [res(n, "rooms") for n in ROOMS] + [res("GMPhoneController", "extensions")]))
+t = t.replace('  "resources":[\n', '  "resources":[\n' + "".join([res(n, "scripts") for n in SCRIPTS] + [res(n, "objects") for n in OBJECTS] + [res(n, "rooms") for n in ROOMS] + [res(n, "shaders") for n in SHADERS] + [res("GMPhoneController", "extensions")]))
 t = re.sub(r'"RoomOrderNodes":\[.*?\n  \],', lambda m: '"RoomOrderNodes":[\n' + "".join('    {"roomId":{"name":"%s","path":"rooms/%s/%s.yy",},},\n' % (n, n, n) for n in ROOMS) + "  ],", t, flags=re.S)
 files = ""
 for root, _, names in sorted(os.walk(os.path.join(OUT, "datafiles"))):

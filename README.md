@@ -79,6 +79,10 @@ can't be a server, and `phonecontroller_start` returns `Unsupported`.
 - **Lone card**: a private hand; the highest card that nobody else played wins.
 - **Doodle**: everybody draws on the phone, and then votes.
 
+Three more pages show what phones can do, with pretend phones that join through the real server (buttons in the lobby, or the keys
+`1` to `3`): **Ice**, penguins that slide with a stick and a button; **Aquarium**, where every drawing starts to swim; and **Sixty-four
+phones**, one bird for each. Use a pretend phone with the mouse, or join with a real one.
+
 Phones tap "ready" to start. Keys: `B` adds a bot, `T` opens the test room with every control (left and right change the page), `F11` full
 screen, `ESC` quits. To play with a mouse, open the address in a browser of the same PC.
 

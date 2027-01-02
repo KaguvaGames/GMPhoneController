@@ -6,4 +6,6 @@ ui_start();
 phonecontroller_set_qr(phone_make_qr);
 
 test = phone_autotest_wanted() ? new PhoneAutotest() : undefined;
-if (test == undefined) room_goto((environment_get_variable("GMPHONE_SERVE") == "1") ? rm_phone_tester : rm_phone_party);
+global.phone_show = 0;
+if (test == undefined && phone_show_wanted() != "") phone_show_open(phone_show_page(phone_show_wanted()));
+else if (test == undefined) room_goto((environment_get_variable("GMPHONE_SERVE") == "1") ? rm_phone_tester : rm_phone_party);

@@ -218,6 +218,12 @@ function PhoneParty(_fast = false) constructor
         ui_text(430, 376, "3  Code", 26);
         ui_text(540, 374, phonecontroller_get_code(), 54, #FFB27A);
         ui_text(430, 470, message, 32, UI_ACCENT, 0, 340);
+        static _pages = ["1  Ice, 4 phones", "2  Aquarium", "3  64 phones"];
+        for (var _i = 0; _i < 3; _i++)
+        {
+            ui_box(60 + _i * 236, 598, 224, 50, UI_PANEL);
+            ui_text(172 + _i * 236, 623, _pages[_i], 22, UI_TEXT, 0.5, 210);
+        }
         if (error != 0) ui_text(60, 560, phonecontroller_last_error(), 24, #FF8080);
         ui_text(60, 685, "B: add a bot     T: controller test     Esc: quit", 20, UI_DIM);
         for (var _i = 0; _i < 8; _i++)

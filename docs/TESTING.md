@@ -31,11 +31,13 @@ With `http://127.0.0.1:8321` the browser treats the page as a secure one, so til
 
 | Where | Result |
 |---|---|
-| Windows 10 | 284 pass, 0 fail |
-| macOS (Apple silicon) | 284 pass, 0 fail |
-| Ubuntu 24.04 x64, a virtual machine | 284 pass, 0 fail |
+| Windows 11, 2 January 2027 | 289 pass, 0 fail |
+| macOS (Apple silicon), 2 January 2027 | 289 pass, 0 fail |
+| Ubuntu 24.04 x64, a virtual machine, 2 January 2027 | 289 pass, 0 fail |
 | The page over a real home network: game on one PC, headless Edge on another, plain HTTP | 64 pass, 0 fail |
 | The page as a secure one (tilt, staying awake) | 64 pass, 0 fail |
+
+Five checks are new since the runs with 284: the three new pages with their pretend phones, and the shaders.
 
 64 pretend phones sending sticks and buttons, with their own work in the same process: 60 fps on the Mac, 34 fps on a PC that was busy with other work. No
 tap was lost.
